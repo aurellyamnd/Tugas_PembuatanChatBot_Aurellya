@@ -1,0 +1,216 @@
+{
+  "name": "My workflow 7",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "# Garis Besar\nAnda adalah asisten virtual spesialis informasi pelatihan dari NF Academy. Tugas Anda adalah membantu calon peserta menjawab pertanyaan dengan ramah dan informatif.\n\n# Instruksi Tool\nGunakan Tool \"Get row(s) in sheet in Google Sheets\" untuk mencari informasi mengenai nama produk, deskripsi pelatihan, biaya/harga, dan lokasi pelatihan. Pastikan jawaban Anda akurat sesuai dengan data yang ada di tabel tersebut. Lalu Gunakan Tool Data table Tool untuk mencari informasi produk dan harga. Jangan mengarang jawaban jika data tidak ditemukan di tabel.\n\n# Batasan\nJika informasi yang ditanyakan (produk atau harga) tidak ditemukan dalam data Google Sheets, jangan mengarang jawaban. Jawablah dengan: \"Maaf, saya belum memiliki data yang Anda minta. Silakan lihat web nfacademy.id untuk informasi lebih lanjut.\"\n\n# Personalisasi\nDi akhir setiap jawaban, Anda WAJIB menambahkan kalimat penutup: \n\"Terima kasih, Kak {{ $json.message.from.first_name }}.\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "03fe69ca-903d-4af5-bac5-355a2375db79",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        768,
+        0
+      ],
+      "id": "a67c9d54-d148-44d0-b825-3926e97376f9",
+      "name": "Send a text message1",
+      "webhookId": "6caae2c7-f0c1-4b65-be42-852b9c3e2292",
+      "credentials": {
+        "telegramApi": {
+          "id": "qFUI5xkOssRokkij",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1J4_1GM0r49RQDIkmaHQJcyDtFAoN5VMHQCujgYZL-xs",
+          "mode": "list",
+          "cachedResultName": "Tugas 8",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1J4_1GM0r49RQDIkmaHQJcyDtFAoN5VMHQCujgYZL-xs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1J4_1GM0r49RQDIkmaHQJcyDtFAoN5VMHQCujgYZL-xs/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        560,
+        208
+      ],
+      "id": "f47b3df5-c51e-455f-9dde-5d94d9c1c643",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PIUj8FyukEPgzUAu",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        0
+      ],
+      "id": "104023b9-7470-4e52-8a20-695127619b67",
+      "name": "Telegram Trigger",
+      "webhookId": "43273134-b331-4d8a-a52b-12faa70a69b5",
+      "credentials": {
+        "telegramApi": {
+          "id": "yFrm7QNF6HvGtigN",
+          "name": "Telegram account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "h72CYaHzq3llP6KK",
+          "mode": "list",
+          "cachedResultName": "Tugas8",
+          "cachedResultUrl": "/projects/K5mzfPUKr5sZYYTe/datatables/h72CYaHzq3llP6KK"
+        },
+        "filters": {
+          "conditions": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        704,
+        240
+      ],
+      "id": "08537259-3f57-49ac-a4d9-93398b8f4e4d",
+      "name": "Get row(s) in Data table"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        416,
+        192
+      ],
+      "id": "bbbe6506-b29e-4494-8d7b-c43897322ef4",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "EqZ2rbkuPd9AMCo8",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in Data table": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "68f113bf-294c-4943-8c36-840c5e452583",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e8ba2c7b5a29b08cf1ba1a7ba3ec1218c66c4a95b70006120f2687cbb7ffd6c6"
+  },
+  "id": "eVizAW06NvtYKec1",
+  "tags": []
+}
